@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.3
+- Fixed: placed machines flickered (z-fighting) from far away on Java and up close on Bedrock. Their model is now 3% bigger than the block (was 0.2%). Machines placed before this were resized on the server by command.
+
 ## 1.2.2
 - Machines face whoever places them. `/beverages face` turns one in place.
 

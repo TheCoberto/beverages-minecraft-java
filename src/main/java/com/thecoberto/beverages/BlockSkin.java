@@ -20,7 +20,7 @@ import org.joml.Vector3f;
 
 /**
  * Gives a placed machine its resource pack look: an item display showing the
- * machine's item model, a hair bigger than the block so it covers it. Without
+ * machine's item model, 3% bigger than the block so it covers it without flickering (z-fighting) from far away or on Bedrock. Without
  * the pack the item model is the plain block, so nothing changes. Optionally
  * also a name floating above it that shows when players come close.
  *
@@ -79,8 +79,8 @@ final class BlockSkin {
 			display.setItemStack(shown);
 			display.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.NONE);
 			display.setRotation(yaw, 0f);
-			display.setTransformation(new Transformation(new Vector3f(0f, -0.51f, 0f), new AxisAngle4f(),
-					new Vector3f(1.002f, 1.002f, 1.002f), new AxisAngle4f()));
+			display.setTransformation(new Transformation(new Vector3f(0f, -0.515f, 0f), new AxisAngle4f(),
+					new Vector3f(1.03f, 1.03f, 1.03f), new AxisAngle4f()));
 			display.setPersistent(true);
 			display.getPersistentDataContainer().set(key, PersistentDataType.STRING, id + MODEL);
 		});
