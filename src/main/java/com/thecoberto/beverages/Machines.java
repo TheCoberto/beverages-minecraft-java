@@ -452,7 +452,7 @@ final class Machines implements Listener {
 			int index = slot - first;
 			if (index >= 0 && index < s.type.drinks.size()) {
 				player.closeInventory();
-				buy(player, s.type.drinks.get(index), s);
+				buy(player, menu.block(), s.type.drinks.get(index), s);
 			}
 			return;
 		}
@@ -571,7 +571,7 @@ final class Machines implements Listener {
 
 	// ---------- Paying ----------
 
-	private void buy(Player player, Drink drink, Settings s) {
+	private void buy(Player player, Block block, Drink drink, Settings s) {
 		int price = s.priceOf(drink);
 		String currency = price == 0 ? "free" : s.currency;
 		Economy eco = economy();
@@ -599,6 +599,8 @@ final class Machines implements Listener {
 		Drink base = drink.base == null ? drink : drink.base;
 		player.playSound(player, base == Drink.SODA ? Sound.BLOCK_FIRE_EXTINGUISH : Sound.ITEM_BUCKET_FILL, 0.7f, 1f);
 		player.sendActionBar(Component.text("Enjoy your " + drink.displayName + "!", NamedTextColor.GREEN));
+		Bukkit.getPluginManager().callEvent(new BeveragePurchaseEvent(player, drink.displayName, s.type.title,
+				block.getLocation(), currency, price));
 	}
 
 	/** Plain items only: a renamed or custom item doesn't count as payment. */

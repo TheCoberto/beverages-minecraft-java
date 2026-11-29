@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- New `BeveragePurchaseEvent`, fired after a player pays a machine (player, drink, machine, location, currency, price). Coberto's Utilities 1.23.0 uses it to track spending.
+
 ## 1.2.3
 - Fixed: placed machines flickered (z-fighting) from far away on Java and up close on Bedrock. Their model is now 3% bigger than the block (was 0.2%). Machines placed before this were resized on the server by command.
 
