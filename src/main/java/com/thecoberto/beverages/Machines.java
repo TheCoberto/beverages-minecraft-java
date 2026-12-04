@@ -187,6 +187,17 @@ final class Machines implements Listener {
 		}
 	}
 
+	/** "Are you sure?" screen for one drink, shown before paying {@link #CONFIRM_AT} money or more. */
+	private record ConfirmMenu(Block block, Drink drink, int price) implements InventoryHolder {
+		@Override
+		public Inventory getInventory() {
+			return null;
+		}
+	}
+
+	static final int CONFIRM_AT = 1000;
+	private static final int CONFIRM_SLOT = 11, CANCEL_SLOT = 15;
+
 	private final JavaPlugin plugin;
 	private final Map<Type, Material> blocks = new LinkedHashMap<>();
 	private final BlockSkin skin;
@@ -427,9 +438,49 @@ final class Machines implements Listener {
 		return stack;
 	}
 
+	private void openConfirm(Player player, Block block, Drink drink, Settings s, int price) {
+		Inventory inv = Bukkit.createInventory(new ConfirmMenu(block, drink, price), 27,
+				Component.text("Buy " + drink.displayName + "?", s.type.color));
+		String cost = priceLabel(s, price);
+		ItemStack icon = Items.drink(drink);
+		ItemMeta meta = icon.getItemMeta();
+		List<Component> lore = new ArrayList<>(meta.lore());
+		lore.add(Component.empty());
+		lore.add(Items.line("Price: " + cost, NamedTextColor.GREEN));
+		meta.lore(lore);
+		icon.setItemMeta(meta);
+		inv.setItem(13, icon);
+		inv.setItem(CONFIRM_SLOT, button(Material.LIME_WOOL, "Buy for " + cost, List.of(Items.line("Click to pay", NamedTextColor.GRAY))));
+		inv.setItem(CANCEL_SLOT, button(Material.RED_WOOL, "Cancel", List.of(Items.line("Nothing is charged", NamedTextColor.GRAY))));
+		player.openInventory(inv);
+	}
+
 	@EventHandler
 	public void onDrag(InventoryDragEvent event) {
-		if (event.getInventory().getHolder() instanceof MachineMenu) event.setCancelled(true);
+		if (event.getInventory().getHolder() instanceof MachineMenu || event.getInventory().getHolder() instanceof ConfirmMenu) event.setCancelled(true);
+	}
+
+	@EventHandler
+	public void onConfirmClick(InventoryClickEvent event) {
+		if (!(event.getInventory().getHolder() instanceof ConfirmMenu menu)) return;
+		event.setCancelled(true);
+		if (!(event.getWhoClicked() instanceof Player player) || event.getClickedInventory() != event.getView().getTopInventory()) return;
+		if (event.getSlot() == CANCEL_SLOT) {
+			Settings s = settingsAt(menu.block());
+			if (s == null) player.closeInventory();
+			else openMenu(player, menu.block(), s);
+			return;
+		}
+		if (event.getSlot() != CONFIRM_SLOT) return;
+		player.closeInventory();
+		Settings s = settingsAt(menu.block());
+		if (s == null) return;
+		// The price may have changed while the screen was open: don't charge more than was shown.
+		if (s.priceOf(menu.drink()) > menu.price() || !s.currency.equals("money")) {
+			player.sendMessage(Component.text("That drink's price just changed. Open the machine again to see it.", NamedTextColor.RED));
+			return;
+		}
+		buy(player, menu.block(), menu.drink(), s);
 	}
 
 	@EventHandler
@@ -451,8 +502,14 @@ final class Machines implements Listener {
 			int first = s.type.drinks.size() <= 3 ? 12 : 9;
 			int index = slot - first;
 			if (index >= 0 && index < s.type.drinks.size()) {
+				Drink drink = s.type.drinks.get(index);
+				int price = s.priceOf(drink);
+				if (s.currency.equals("money") && price >= CONFIRM_AT) {
+					openConfirm(player, menu.block(), drink, s, price);
+					return;
+				}
 				player.closeInventory();
-				buy(player, menu.block(), s.type.drinks.get(index), s);
+				buy(player, menu.block(), drink, s);
 			}
 			return;
 		}

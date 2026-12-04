@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1
+- Drinks that cost $1,000 or more now ask first: clicking one opens a Buy / Cancel screen, so a misclick can't spend thousands. Cheaper drinks, and drinks paid with items, still buy in one click. If the price goes up while the screen is open, nothing is charged.
+
 ## 1.3.0
 - New `BeveragePurchaseEvent`, fired after a player pays a machine (player, drink, machine, location, currency, price). Coberto's Utilities 1.23.0 uses it to track spending.
 
