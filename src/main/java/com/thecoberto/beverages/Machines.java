@@ -159,24 +159,24 @@ final class Machines implements Listener {
 	 */
 	static int suggestedPrice(Drink drink) {
 		return switch (drink) {
-			case HASTE_POTION -> 5000;
-			case HASTE_POTION_STRONG -> 4000; // Haste III, but half as long
-			case HASTE_POTION_LONG -> 8000; // an hour
-			case SODA -> 1500; // Speed III, 3 minutes
-			case SODA_STRONG -> 2000;
-			case SODA_LONG -> 2500;
-			case ICED_TEA -> 1500; // Fire Resistance, 3 minutes
-			case ICED_TEA_STRONG -> 1500;
-			case ICED_TEA_LONG -> 2500;
-			case COFFEE -> 1000; // Haste I for 2 minutes and a little Speed
-			case COFFEE_STRONG -> 1500;
-			case COFFEE_LONG -> 1750;
-			case HOT_COCOA -> 1000; // Regeneration, clears Slowness
-			case GLOW_BERRY_JUICE -> 1000; // senses monsters
-			case APPLE_CIDER -> 750; // Night Vision, 3 minutes
-			case APPLE_CIDER_STRONG -> 750;
-			case APPLE_CIDER_LONG -> 1250;
-			case SWEET_BERRY_SMOOTHIE -> 500; // fills hunger
+			case HASTE_POTION -> 500;
+			case HASTE_POTION_STRONG -> 600; // Haste III, but half as long
+			case HASTE_POTION_LONG -> 900; // an hour
+			case SODA -> 150; // Speed III, 3 minutes
+			case SODA_STRONG -> 200;
+			case SODA_LONG -> 250;
+			case ICED_TEA -> 75; // Fire Resistance, 3 minutes
+			case ICED_TEA_STRONG -> 100;
+			case ICED_TEA_LONG -> 150;
+			case COFFEE -> 100; // Haste I for 2 minutes and a little Speed
+			case COFFEE_STRONG -> 150;
+			case COFFEE_LONG -> 175;
+			case HOT_COCOA -> 100; // Regeneration, clears Slowness
+			case GLOW_BERRY_JUICE -> 250; // senses monsters
+			case APPLE_CIDER -> 50; // Night Vision, 3 minutes
+			case APPLE_CIDER_STRONG -> 50;
+			case APPLE_CIDER_LONG -> 100;
+			case SWEET_BERRY_SMOOTHIE -> 50; // fills hunger
 		};
 	}
 

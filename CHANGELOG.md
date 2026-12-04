@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.2
+- Default money prices cut to match the rest of the economy (classes now give Haste, Speed, Night Vision and Fire Resistance for free, and the Server Shop sells the same potions for about $10). Haste Potion $5,000 -> $500 (strong $600, long $900); Soda $150/$200/$250; Coffee $100/$150/$175; Iced Tea $75/$100/$150; Apple Cider $50/$50/$100; Hot Cocoa $100; Glow Berry Juice $250; Sweet Berry Smoothie $50. Prices an operator set on a machine are kept.
+
 ## 1.3.1
 - Drinks that cost $1,000 or more now ask first: clicking one opens a Buy / Cancel screen, so a misclick can't spend thousands. Cheaper drinks, and drinks paid with items, still buy in one click. If the price goes up while the screen is open, nothing is charged.
 
